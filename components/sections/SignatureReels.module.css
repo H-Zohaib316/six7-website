@@ -1,0 +1,189 @@
+.area { min-width: 0; }
+.heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+}
+.eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--orange);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.headingTitle {
+  color: var(--cream);
+  font-size: clamp(1.7rem, 4.5vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.headingIndex {
+  flex: none;
+  color: var(--orange);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.grid {
+  display: grid;
+  grid-auto-columns: minmax(245px, min(77vw, 345px));
+  grid-auto-flow: column;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--orange) var(--black);
+  padding: 0 0 1.2rem;
+}
+.card {
+  min-width: 0;
+  scroll-snap-align: start;
+  padding: 0.55rem;
+  border: 1px solid rgba(252, 112, 0, 0.55);
+  background: var(--black);
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+.card:focus-within { border-color: var(--cream); }
+.cardTop, .expand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.cardTop {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.3rem 0.7rem;
+  color: var(--orange);
+  font-size: 0.54rem;
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: var(--black);
+}
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--black);
+  object-fit: cover;
+}
+.expandedPlaceholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--orange);
+  background: var(--black);
+}
+.expandedPlaceholder span {
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 13vw, 11rem);
+  font-weight: 800;
+  letter-spacing: -0.1em;
+}
+.expand {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 0.4rem 0.2rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.69rem;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+.expand:hover { color: var(--orange); }
+.expand svg { width: 1.35rem; height: 1.35rem; flex: none; }
+.swipeNote {
+  margin-top: 0.2rem;
+  color: var(--orange);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-align: right;
+}
+
+/* Local lightbox: no outbound links or navigation from our own controls. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 0.65rem;
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(12px);
+}
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 620px);
+  max-height: calc(100dvh - 1.3rem);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--orange);
+  background: var(--black);
+  color: var(--cream);
+  box-shadow: 0 24px 110px rgba(0, 0, 0, 0.7);
+}
+.dialogHeader {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.3rem;
+  padding-left: 1rem;
+  color: var(--orange);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 3.3rem;
+  min-height: 3.3rem;
+  border: 0;
+  border-left: 1px solid var(--orange);
+  background: var(--orange);
+  color: var(--black);
+  font-family: inherit;
+  font-size: 2rem;
+  cursor: pointer;
+}
+.close:hover { background: var(--cream); }
+.dialogFrame {
+  min-height: 0;
+  width: 100%;
+  max-height: calc(100dvh - 4.65rem);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+  background: var(--black);
+}
+.dialogFrame .media { width: 100%; height: 100%; }
+
+@media (min-width: 700px) {
+  .grid {
+    grid-auto-flow: initial;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .swipeNote { display: none; }
+  .card:hover { transform: translateY(-0.35rem); border-color: var(--orange); }
+  .dialog { width: min(92vw, 470px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .expand { transition: none; }
+}

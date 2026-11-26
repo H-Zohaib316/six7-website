@@ -1,0 +1,539 @@
+/* ========================================
+   SIX7 — VISIT US
+======================================== */
+
+.section {
+  position: relative;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--cream);
+  padding: 100px 0 45px;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(1400px, calc(100% - 80px));
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(40px, 6vw, 110px);
+  align-items: center;
+}
+
+/* ========================================
+   LEFT — CONTENT
+======================================== */
+
+.content {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 25px;
+  color: var(--orange);
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.dot,
+.mapIndicator,
+.locationDot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.dot {
+  box-shadow: 0 0 16px rgba(252, 112, 0, 0.6);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+/* TITLE */
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(70px, 8vw, 145px);
+  font-weight: 900;
+  letter-spacing: -0.085em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.title > span:first-child {
+  color: var(--orange);
+}
+
+.period {
+  color: var(--cream);
+}
+
+.intro {
+  margin: 32px 0 40px;
+  max-width: 450px;
+
+  font-size: clamp(17px, 1.6vw, 23px);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* ADDRESS */
+
+.addressBlock {
+  padding: 20px 0 24px;
+  border-top: 1px solid rgba(255, 244, 230, 0.2);
+  border-bottom: 1px solid rgba(255, 244, 230, 0.2);
+}
+
+.miniLabel {
+  display: block;
+  margin-bottom: 13px;
+
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.address {
+  font-style: normal;
+  font-size: clamp(18px, 2vw, 25px);
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.note {
+  margin: 18px 0 0;
+  max-width: 330px;
+
+  color: rgba(255, 244, 230, 0.68);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* ========================================
+   INTERACTIVE ARROW
+======================================== */
+
+.arrowLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  width: fit-content;
+  min-width: 240px;
+  margin-top: 58px;
+
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.arrowText {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.arrowSmall {
+  color: rgba(255, 244, 230, 0.6);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.arrowText strong {
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -0.05em;
+}
+
+.arrowCircle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 80px;
+
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  color: var(--orange);
+
+  animation: arrowFloat 2.7s ease-in-out infinite;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.arrowSvg {
+  transition: transform 0.35s ease;
+}
+
+.arrowLink:hover .arrowCircle {
+  background: var(--orange);
+  color: var(--black);
+  box-shadow: 0 0 35px rgba(252, 112, 0, 0.25);
+  animation-play-state: paused;
+}
+
+.arrowLink:hover .arrowSvg {
+  transform: translate(5px, 5px);
+}
+
+.arrowLink:active .arrowSvg {
+  transform: translate(8px, 8px) scale(0.9);
+}
+
+.arrowLink:focus-visible,
+.mapExternal:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 5px;
+}
+
+/* ========================================
+   MAP COLUMN
+======================================== */
+
+.mapColumn {
+  position: relative;
+  min-width: 0;
+  background: #0e0e0e;
+
+  border: 1px solid rgba(252, 112, 0, 0.45);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+}
+
+.mapTopBar,
+.mapBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+
+  padding: 18px 22px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.mapTopBar {
+  background: var(--orange);
+  color: var(--black);
+}
+
+.mapTopBar > span:first-child,
+.mapBottom > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.mapIndicator {
+  background: var(--black);
+}
+
+.mapFrame {
+  position: relative;
+  width: 100%;
+  height: clamp(400px, 42vw, 600px);
+  overflow: hidden;
+  background: #171717;
+  scroll-margin-top: 110px;
+}
+
+.mapFrame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* OVERLAY BADGE */
+
+.mapBadge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 15px;
+  background: var(--black);
+  color: var(--cream);
+  border-left: 4px solid var(--orange);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+  /* Don't block interactions outside badge */
+  pointer-events: none;
+}
+
+.badgeNumber {
+  color: var(--orange);
+  font-size: 37px;
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+
+.badgeText {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+
+/* MAP FOOTER */
+
+.mapBottom {
+  min-height: 70px;
+  background: #0e0e0e;
+  color: var(--cream);
+}
+
+.mapExternal {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--orange);
+  text-decoration: none;
+  white-space: nowrap;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+
+  transition: color 0.25s ease;
+}
+
+.mapExternal span {
+  font-size: 21px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.mapExternal:hover span {
+  transform: translate(4px, -4px);
+}
+
+.mapExternal:hover {
+  color: var(--cream);
+}
+
+/* ========================================
+   BOTTOM DECORATION
+======================================== */
+
+.bottomDecoration {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+
+  width: min(1400px, calc(100% - 80px));
+  margin: 80px auto 0;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255, 244, 230, 0.15);
+}
+
+.bottomDecoration span:first-child {
+  color: var(--orange);
+  font-size: 40px;
+  font-weight: 950;
+  letter-spacing: -0.08em;
+}
+
+.bottomDecoration span:last-child {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: rgba(255, 244, 230, 0.6);
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes arrowFloat {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(5px, 7px);
+  }
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(0.75);
+  }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1050px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .title {
+    font-size: clamp(75px, 12vw, 130px);
+  }
+
+  .arrowLink {
+    margin-top: 40px;
+  }
+
+  .mapFrame {
+    height: 480px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+  .section {
+    padding: 65px 0 30px;
+  }
+
+  .container {
+    width: calc(100% - 36px);
+    gap: 42px;
+  }
+
+  .eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: clamp(60px, 15vw, 100px);
+  }
+
+  .intro {
+    margin: 26px 0 30px;
+    font-size: 17px;
+  }
+
+  .address {
+    font-size: 19px;
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
+  .arrowLink {
+    margin-top: 32px;
+    min-width: 225px;
+  }
+
+  .arrowCircle {
+    width: 68px;
+    height: 68px;
+  }
+
+  .arrowSvg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mapTopBar,
+  .mapBottom {
+    padding: 14px;
+    font-size: 9px;
+  }
+
+  .mapTopBar > span:last-child {
+    display: none;
+  }
+
+  .mapFrame {
+    height: 390px;
+  }
+
+  .mapBadge {
+    left: 12px;
+    bottom: 12px;
+    padding: 9px 11px;
+  }
+
+  .badgeNumber {
+    font-size: 30px;
+  }
+
+  .mapBottom {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .bottomDecoration {
+    width: calc(100% - 36px);
+    margin-top: 50px;
+  }
+
+  .bottomDecoration span:first-child {
+    font-size: 32px;
+  }
+
+  .bottomDecoration span:last-child {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .arrowCircle {
+    animation: none;
+  }
+
+  .arrowSvg,
+  .mapExternal span {
+    transition: none;
+  }
+}
