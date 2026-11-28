@@ -1,0 +1,416 @@
+/* =========================================
+   SIX7 — CINEMATIC HERO
+   BRAND: BLACK / ORANGE / CREAM
+========================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: min(780px, calc(100svh - 64px));
+  overflow: hidden;
+  background: var(--black);
+  color: var(--cream);
+}
+
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
+
+.imageWrap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 72%;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: 90% center;
+  transform: scale(1.025);
+  animation: heroZoom 1.8s ease-out both;
+}
+
+/* =========================================
+   CINEMATIC GRADIENT
+========================================= */
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.04) 25%,
+    rgba(0, 0, 0, 0.35) 48%,
+    rgba(0, 0, 0, 0.88) 69%,
+    var(--black) 86%
+  );
+}
+
+/* =========================================
+   CONTENT LAYOUT
+========================================= */
+
+.inner {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+
+  width: min(100% - 36px, 1440px);
+  margin-inline: auto;
+  padding: 9rem 0 2.75rem;
+}
+
+.content {
+  position: relative;
+  width: 100%;
+  max-width: 770px;
+}
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 20px;
+
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+
+  animation: fadeRise 0.7s ease-out both;
+}
+
+.eyebrowLine {
+  flex-shrink: 0;
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: var(--orange);
+}
+
+/* =========================================
+   HERO TYPOGRAPHY
+========================================= */
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(3.35rem, 12.3vw, 5rem);
+  font-weight: 800;
+  line-height: 0.89;
+  letter-spacing: -0.065em;
+
+  color: var(--cream);
+}
+
+.titleLine {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+
+  animation: fadeRise 0.85s ease-out both;
+}
+
+.titleLine:nth-child(1) {
+  animation-delay: 0.12s;
+}
+
+.titleLine:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.titleLine:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.accent {
+  color: var(--orange);
+}
+
+.period {
+  color: var(--orange);
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.lead {
+  max-width: 440px;
+  margin-top: 25px;
+
+  font-family: var(--font-body);
+  font-size: clamp(0.96rem, 2.6vw, 1.12rem);
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--cream);
+
+  animation: fadeRise 0.8s 0.42s ease-out both;
+}
+
+.desktopBreak {
+  display: none;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 25px;
+
+  animation: fadeRise 0.8s 0.52s ease-out both;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 51px;
+  padding: 0.82rem 1.25rem;
+  font-size: 0.87rem;
+  font-weight: 800;
+}
+
+.primaryButton {
+  gap: 25px;
+}
+
+.primaryButton span {
+  display: inline-block;
+  font-size: 19px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.primaryButton:hover span {
+  transform: translate(3px, -3px);
+}
+
+.secondaryButton {
+  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.32);
+}
+
+/* =========================================
+   BOTTOM BAR
+========================================= */
+
+.bottomBar {
+  position: relative;
+  z-index: 2;
+
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  width: min(100% - 96px, 1440px);
+  margin-inline: auto;
+  padding: 20px 0;
+
+  border-top: 1px solid rgba(255, 244, 230, 0.25);
+
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 244, 230, 0.85);
+}
+
+.bottomCenter {
+  color: var(--orange);
+}
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 900px) {
+  .hero {
+    min-height: clamp(680px, calc(100svh - 74px), 920px);
+  }
+
+  .imageWrap {
+    inset: 0;
+    height: 100%;
+  }
+
+  .heroImage {
+    object-position: center 51%;
+  }
+
+  .imageOverlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.86) 0%,
+        rgba(0, 0, 0, 0.72) 25%,
+        rgba(0, 0, 0, 0.4) 47%,
+        rgba(0, 0, 0, 0.05) 72%
+      ),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.65) 0%, transparent 23%);
+  }
+
+  .inner {
+    width: min(100% - 96px, 1440px);
+    align-items: center;
+    padding: 95px 0 65px;
+  }
+
+  .content {
+    max-width: 780px;
+  }
+
+  .eyebrow {
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+    letter-spacing: 0.02em;
+  }
+
+  .eyebrowLine {
+    width: 36px;
+  }
+
+  .title {
+    font-size: clamp(5.3rem, 6.35vw, 8rem);
+
+    line-height: 0.87;
+    letter-spacing: -0.075em;
+  }
+
+  .lead {
+    margin-top: 36px;
+    font-size: 1.12rem;
+  }
+
+  .desktopBreak {
+    display: initial;
+  }
+
+  .actions {
+    margin-top: 32px;
+    gap: 14px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    min-height: 56px;
+    padding: 0.85rem 1.6rem;
+    font-size: 0.9rem;
+  }
+
+  .bottomBar {
+    display: flex;
+  }
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1500px) {
+  .title {
+    font-size: clamp(7rem, 6.5vw, 8.5rem);
+  }
+
+  .content {
+    max-width: 850px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .inner {
+    width: calc(100% - 30px);
+    padding-top: 8rem;
+  }
+
+  .title {
+    font-size: clamp(3rem, 12vw, 3.5rem);
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+  }
+
+  .actions {
+    gap: 9px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    padding: 0.7rem 1rem;
+    font-size: 0.79rem;
+  }
+}
+
+/* =========================================
+   MOTION
+========================================= */
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .heroImage,
+  .eyebrow,
+  .titleLine,
+  .lead,
+  .actions {
+    animation: none;
+  }
+
+  .primaryButton span {
+    transition: none;
+  }
+}

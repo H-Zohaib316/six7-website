@@ -1,0 +1,24 @@
+.section { display: grid; gap: 1.25rem; padding: 3.5rem 1.25rem; background: var(--black); }
+.title { font-size: clamp(2.3rem, 9vw, 4.5rem); max-width: 12ch; }
+.note { margin-top: 0.75rem; max-width: 34ch; opacity: 0.85; }
+.tabs { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0.25rem; margin-inline: -1.25rem; padding-inline: 1.25rem; }
+.tab {
+  flex: none; min-height: 2.75rem; padding: 0.5rem 1.2rem; border-radius: 999px; border: 2px solid var(--orange);
+  background: transparent; color: var(--cream); font: inherit; font-weight: 700; cursor: pointer; scroll-snap-align: start;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.tabActive { background: var(--orange); color: var(--black); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; }
+.row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.95rem 0; border-bottom: 1px solid rgba(255, 244, 230, 0.2); }
+.name { font-size: 1.2rem; line-height: 1.15; letter-spacing: -0.01em; }
+.desc { margin-top: 0.25rem; font-size: 0.95rem; opacity: 0.8; max-width: 40ch; }
+.price { flex: none; font-weight: 800; color: var(--orange); font-size: 1.05rem; white-space: nowrap; }
+.footer { display: grid; gap: 0.75rem; justify-items: start; margin-top: 0.5rem; }
+.small { font-size: 0.85rem; opacity: 0.7; }
+@media (min-width: 900px) {
+  .section { padding: 5rem 3rem; grid-template-columns: 1fr 1.2fr; column-gap: 4rem; align-items: start; }
+  .head, .footer { grid-column: 1; }
+  .tabs { grid-column: 2; grid-row: 1; margin: 0; padding: 0; flex-wrap: wrap; align-self: end; }
+  .list { grid-column: 2; grid-row: 2 / span 2; }
+  .footer { grid-row: 2; align-self: start; }
+}
