@@ -3,11 +3,11 @@ import type { MenuItem } from "@/types/menu";
 // Namnen kommer från arbetsmanualen och ska kontrolleras mot Six7:s aktuella Foodora-meny.
 // Inga priser visas. Lägg in bild med image: "/images/<filnamn>.webp" när den är godkänd.
 export const menu: MenuItem[] = [
-  { id: "sujuk", name: "Six7 sujuk" },
-  { id: "labneh-makdous", name: "Labneh och makdous" },
-  { id: "labneh-zaatar", name: "Labneh och za’atar" },
-  { id: "ost-mortadella", name: "Ost och mortadella" },
-  { id: "mozzarella-pesto", name: "Mozzarella och pesto" },
+  { id: "sujuk", name: "Six7 sujuk", image: "/images/six7sujuk.png", imageAlt: "Six7 sujuk-sandwich på en tallrik" },
+  { id: "labneh-makdous", name: "Labneh och makdous",  image: "/images/l&m.png", imageAlt: "Labneh och makdous" },
+  { id: "labneh-zaatar", name: "Labneh och za’atar", image: "/images/l&z.png", imageAlt: "Labneh och zatar" },
+  { id: "ost-mortadella", name: "Ost och mortadella", image: "/images/o&m.png", imageAlt: "Ost och mortadella" },
+  { id: "mozzarella-pesto", name: "Mozzarella och pesto", image: "/images/m&p.png", imageAlt: "Mozarella  och pesto" },
 ];
 
 export const links = {
